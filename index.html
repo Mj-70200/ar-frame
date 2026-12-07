@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
   <title>AR Photo Frame</title>
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mindar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -73,7 +73,7 @@
   <div id="status-bar">फोटो फ्रेमवर कॅमेरा धरा...</div>
 
   <a-scene
-    mindar-image="imageTargetSrc: ./targets.mind; autoStart: false; uiScanning: no; uiLoading: no; filterMinCF: 0.001; filterBeta: 10;"
+    mindar-image="imageTargetSrc: ./targets.mind; autoStart: false; uiScanning: no; uiLoading: no; filterMinCF: 0.0001; filterBeta: 100; warmupTolerance: 5; missTolerance: 5;"
     color-space="sRGB"
     renderer="colorManagement: true, physicallyCorrectLights"
     vr-mode-ui="enabled: false"
@@ -93,13 +93,13 @@
 
     <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
-    <!-- उभ्या (9:16) व्हिडिओसाठी मोठा आणि संतुलित आकार -->
+    <!-- उभ्या फोटो व 9:16 व्हिडिओसाठी जुळणारी साइज -->
     <a-entity id="target-entity" mindar-image-target="targetIndex: 0">
       <a-video
         src="#ar-video"
         position="0 0 0"
-        width="0.7875"
-        height="1.4"
+        width="1"
+        height="1.77"
       ></a-video>
     </a-entity>
   </a-scene>
