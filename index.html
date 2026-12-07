@@ -32,6 +32,7 @@
       font-size: 14px;
       text-align: center;
       pointer-events: none;
+      max-width: 90vw;
     }
     #start-overlay {
       position: fixed;
@@ -72,7 +73,7 @@
   <div id="status-bar">फोटो फ्रेमवर कॅमेरा धरा...</div>
 
   <a-scene
-    mindar-image="imageTargetSrc: ./targets.mind; autoStart: false; uiScanning: no; uiLoading: no;"
+    mindar-image="imageTargetSrc: ./targets.mind; autoStart: false; uiScanning: no; uiLoading: no; filterMinCF: 0.001; filterBeta: 10;"
     color-space="sRGB"
     renderer="colorManagement: true, physicallyCorrectLights"
     vr-mode-ui="enabled: false"
@@ -92,13 +93,13 @@
 
     <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
-    <!-- फोटोच्या आकाराप्रमाणे height/width बदलता येते; 16:9 व्हिडिओसाठी height="0.5625", 9:16 उभ्या व्हिडिओसाठी width="0.5625" height="1" वापरा -->
+    <!-- उभ्या (9:16) व्हिडिओसाठी मोठा आणि संतुलित आकार -->
     <a-entity id="target-entity" mindar-image-target="targetIndex: 0">
       <a-video
         src="#ar-video"
         position="0 0 0"
-        width="1"
-        height="0.5625"
+        width="0.7875"
+        height="1.4"
       ></a-video>
     </a-entity>
   </a-scene>
@@ -116,7 +117,6 @@
         startOverlay.style.display = "none";
         statusBar.textContent = "कॅमेरा सुरू होत आहे...";
 
-        // iOS/Android ब्राउझरमध्ये आवाज व प्लेबॅक अनलॉक करण्यासाठी
         videoEl.muted = false;
         await videoEl.play().catch(() => {
           videoEl.muted = true;
